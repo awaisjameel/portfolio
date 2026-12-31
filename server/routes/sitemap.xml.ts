@@ -2,7 +2,7 @@ import { defineEventHandler, setHeader } from 'h3'
 import { useRuntimeConfig } from '#imports'
 import { articles, caseStudies } from '#content/meta'
 import { site } from '#shared/data/site'
-import type { CaseStudyMeta } from '#shared/types/content'
+import type { ArticleMeta, CaseStudyMeta } from '#shared/types/content'
 import { sitemapXml } from '#shared/utils/sitemap'
 import { isWritingEnabled } from '#shared/utils/writing'
 
@@ -22,7 +22,7 @@ export default defineEventHandler((event) => {
     ...(isWritingEnabled(articles.length)
       ? [
           { path: '/writing' },
-          ...articles.map((article) => ({
+          ...(articles as ArticleMeta[]).map((article) => ({
             path: `/writing/${article.slug}`,
             lastmod: article.updated ?? article.date
           }))

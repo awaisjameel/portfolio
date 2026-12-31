@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { caseStudies as generated } from '#content/body'
-import { flows } from '#shared/data/flows'
 import type { CaseStudy } from '#shared/types/content'
 import { caseStudyCard } from '#shared/utils/social'
 
@@ -64,19 +63,7 @@ const next = caseStudies[(index + 1) % caseStudies.length]
         />
       </figure>
 
-      <div class="prose study-prose">
-        <template v-for="(block, i) in study.body" :key="i">
-          <div v-if="block.diagram" class="study-diagram">
-            <SpeedBars v-if="block.diagram === 'quote-speed'" />
-            <template v-else>
-              <FlowDiagram :spec="flows[block.diagram]" />
-              <p class="note">Simplified. Provider, carrier, and server details are left out.</p>
-            </template>
-          </div>
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <div v-else v-html="block.html"></div>
-        </template>
-      </div>
+      <ProseBlocks class="study-prose" :blocks="study.body" />
 
       <div class="study-block study-results">
         <SectionLabel>Results</SectionLabel>

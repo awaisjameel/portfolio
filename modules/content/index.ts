@@ -43,8 +43,11 @@ export default defineNuxtModule({
 
     // Nuxt prerenders every static page, and a hidden section would fail as a 404.
     nuxt.hook('nitro:config', (config) => {
-      if (isWritingEnabled(load().articles.length)) return
       config.prerender ??= {}
+      if (isWritingEnabled(load().articles.length)) {
+        config.prerender.routes = [...(config.prerender.routes ?? []), '/rss.xml']
+        return
+      }
       config.prerender.ignore = [...(config.prerender.ignore ?? []), '/writing']
     })
 

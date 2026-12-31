@@ -75,7 +75,7 @@ Tenant-aware roles, encrypted integration credentials, and audit history sit in 
 
 ### Releases can be reversed
 
-One immutable build moves through environments, and production uses blue/green deployments on AWS with health checks and rollback. Database changes follow an expand and contract approach, so rolling back code doesn't need a destructive schema change.
+One immutable build moves through environments, and production uses blue/green deployments on AWS with health checks and rollback. Database changes follow an expand and contract approach, so rolling back code doesn't need a destructive schema change. I explain that approach in [blue/green deployment in Laravel](/writing/laravel-blue-green-deployment-migrations).
 
 <!-- diagram:blue-green-release -->
 

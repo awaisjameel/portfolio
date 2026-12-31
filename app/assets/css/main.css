@@ -1168,6 +1168,59 @@ form {
   margin-top: 4px;
 }
 
+.prose code {
+  font-family: var(--mono);
+  /* Ligatures would draw -> and => as arrows, which nobody can type. */
+  font-variant-ligatures: none;
+  font-size: 0.875em;
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  margin-top: 16px;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: var(--t-mono);
+  line-height: 1.6;
+}
+
+.prose pre code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+  overflow-wrap: normal;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+}
+
+.prose th,
+.prose td {
+  padding: 8px 20px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+.article-prose {
+  margin-bottom: 56px;
+}
+
 .study-diagram {
   margin-top: 8px;
 }

@@ -65,7 +65,7 @@ Quoting went from 30 minutes by hand for one carrier to 30 seconds across 20+ ca
 
 ## Keeping many carriers manageable
 
-Carriers expose different APIs, fields, timing, and errors. A canonical application model keeps the product consistent, with each carrier handled behind its own adapter. Statuses, results, and errors are normalized before the rest of the product sees them, and integration calls are recorded for audit. The [One Pro Suite architecture](/work/one-pro-suite) also keeps carriers behind one boundary.
+Carriers expose different APIs, fields, timing, and errors. A canonical application model keeps the product consistent, with each carrier handled behind its own adapter. Statuses, results, and errors are normalized before the rest of the product sees them, and integration calls are recorded for audit. The [One Pro Suite architecture](/work/one-pro-suite) also keeps carriers behind one boundary, and I've written up [the general pattern in Laravel](/writing/insurance-carrier-api-integration-laravel).
 
 ## Long-term ownership
 

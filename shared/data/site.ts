@@ -9,6 +9,8 @@ export const site = {
   title: 'Senior Full-Stack Engineer · Software Architect · Open-Source Maintainer',
   description:
     'Awais Jameel is a senior full-stack engineer and software architect building reliable SaaS products, Laravel and Vue platforms, and U.S. insurance integrations.',
+  writingDescription:
+    'Engineering articles by Awais Jameel on Laravel, API integrations, insurance software, webhooks, queues, and reliable deployment.',
   status: 'Open to freelance projects and senior roles',
   email: 'hello@afoxtech.com',
   location: 'Lahore, Pakistan · remote',

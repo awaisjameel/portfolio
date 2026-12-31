@@ -104,6 +104,7 @@ export default defineNuxtConfig({
       '/robots.txt': { headers: hourlyAsset },
       '/sitemap.xml': { headers: hourlyAsset },
       '/llms.txt': { headers: hourlyAsset },
+      '/rss.xml': { headers: hourlyAsset },
       '/site.webmanifest': { headers: hourlyAsset },
       '/api/**': {
         headers: withSecurityHeaders(securityHeaders, { 'X-Robots-Tag': 'noindex, nofollow' })

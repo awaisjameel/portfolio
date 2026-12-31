@@ -201,5 +201,55 @@
     ],
     "portrait": false,
     "alt": "Lumen. On-device AI desktop photo gallery. v0.12.0 released 20 Oct 2026, Local AI runs on your own PC, 0 accounts, uploads, or telemetry. By Awais Jameel."
+  },
+  {
+    "key": "writing-insurance-carrier-api-integration-laravel",
+    "path": "writing/insurance-carrier-api-integration-laravel",
+    "title": "Integrating many insurance carrier APIs in Laravel",
+    "context": "How to call many insurance carrier APIs from Laravel at once, so one slow or broken carrier never holds up the quote. With tested code.",
+    "stats": [],
+    "date": "31 Dec 2026",
+    "portrait": false,
+    "alt": "Integrating many insurance carrier APIs in Laravel. How to call many insurance carrier APIs from Laravel at once, so one slow or broken carrier never holds up the quote. With tested code. By Awais Jameel."
+  },
+  {
+    "key": "writing-laravel-blue-green-deployment-migrations",
+    "path": "writing/laravel-blue-green-deployment-migrations",
+    "title": "Blue/green deployment in Laravel: migrations and queues",
+    "context": "Blue/green deployment gives Laravel instant rollback, until a migration breaks it. How to handle the database, queues, and sessions between two versions.",
+    "stats": [],
+    "date": "31 Dec 2026",
+    "portrait": false,
+    "alt": "Blue/green deployment in Laravel: migrations and queues. Blue/green deployment gives Laravel instant rollback, until a migration breaks it. How to handle the database, queues, and sessions between two versions. By Awais Jameel."
+  },
+  {
+    "key": "writing-laravel-queue-sms-without-duplicates",
+    "path": "writing/laravel-queue-sms-without-duplicates",
+    "title": "How to send SMS from Laravel queues without duplicates",
+    "context": "Queue retries can text the same customer twice. How to send SMS from Laravel with Twilio or Telnyx safely, and what to do when you can't tell if it sent.",
+    "stats": [],
+    "date": "31 Dec 2026",
+    "portrait": false,
+    "alt": "How to send SMS from Laravel queues without duplicates. Queue retries can text the same customer twice. How to send SMS from Laravel with Twilio or Telnyx safely, and what to do when you can't tell if it sent. By Awais Jameel."
+  },
+  {
+    "key": "writing-parse-us-addresses-laravel",
+    "path": "writing/parse-us-addresses-laravel",
+    "title": "How to parse US addresses in Laravel without an API",
+    "context": "Split a one-line US address into street, unit, city, state, and ZIP in Laravel, with real examples of what a rule-based parser gets right and wrong.",
+    "stats": [],
+    "date": "31 Dec 2026",
+    "portrait": false,
+    "alt": "How to parse US addresses in Laravel without an API. Split a one-line US address into street, unit, city, state, and ZIP in Laravel, with real examples of what a rule-based parser gets right and wrong. By Awais Jameel."
+  },
+  {
+    "key": "writing-verify-didit-webhooks-laravel",
+    "path": "writing/verify-didit-webhooks-laravel",
+    "title": "How to verify Didit webhooks in Laravel",
+    "context": "Verify Didit webhook signatures in Laravel with X-Signature-V2, avoid the JSON encoding traps that break it, and handle retries without duplicates.",
+    "stats": [],
+    "date": "31 Dec 2026",
+    "portrait": false,
+    "alt": "How to verify Didit webhooks in Laravel. Verify Didit webhook signatures in Laravel with X-Signature-V2, avoid the JSON encoding traps that break it, and handle retries without duplicates. By Awais Jameel."
   }
 ]

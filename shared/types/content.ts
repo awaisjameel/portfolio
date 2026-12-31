@@ -3,7 +3,7 @@ import type { FlowName } from '../data/flows'
 export type DiagramName = FlowName | 'quote-speed'
 
 /** Rendered Markdown, or a diagram placed by a `<!-- diagram:name -->` marker. */
-export type CaseStudyBlock = { html: string; diagram?: never } | { diagram: DiagramName }
+export type ContentBlock = { html: string; diagram?: never } | { diagram: DiagramName }
 
 export interface SoftwareDetails {
   type: 'SoftwareApplication' | 'WebApplication'
@@ -37,7 +37,7 @@ export interface CaseStudyMeta {
 }
 
 export interface CaseStudy extends CaseStudyMeta {
-  body: CaseStudyBlock[]
+  body: ContentBlock[]
 }
 
 export interface ArticleMeta {
@@ -51,7 +51,7 @@ export interface ArticleMeta {
 }
 
 export interface Article extends ArticleMeta {
-  body: string
+  body: ContentBlock[]
 }
 
 export interface SiteContent {

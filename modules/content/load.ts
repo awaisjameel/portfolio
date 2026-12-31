@@ -3,12 +3,7 @@ import { basename, join } from 'node:path'
 import matter from 'gray-matter'
 import { Marked, type Tokens } from 'marked'
 import { flows } from '../../shared/data/flows.ts'
-import type {
-  CaseStudy,
-  CaseStudyBlock,
-  DiagramName,
-  SiteContent
-} from '../../shared/types/content'
+import type { CaseStudy, ContentBlock, DiagramName, SiteContent } from '../../shared/types/content'
 
 const DIAGRAM_MARKER = /<!-- diagram:([a-z-]+) -->/
 const DIAGRAMS: string[] = [...Object.keys(flows), 'quote-speed']
@@ -22,10 +17,18 @@ const kebab = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 /** Section headings get the `#` label style, but keep real words for search and screen readers. */
 const sectionMarkdown = new Marked({
   gfm: true,
   renderer: {
+    // Code can be wider than a phone, and a focusable block scrolls from the keyboard.
+    code({ text, lang }: Tokens.Code) {
+      const label = lang ? ` data-lang="${escapeHtml(lang)}"` : ''
+      return `<pre tabindex="0"${label}><code>${escapeHtml(text)}</code></pre>\n`
+    },
     heading(this: { parser: { parseInline(tokens: Tokens.Heading['tokens']): string } }, token) {
       const html = this.parser.parseInline(token.tokens)
       if (token.depth !== 2) return `<h${token.depth}>${html}</h${token.depth}>\n`
@@ -52,8 +55,8 @@ function requireFields(file: string, data: Record<string, unknown>, fields: stri
 }
 
 /** Splitting on a capture group alternates Markdown and diagram names: html, name, html, ... */
-function caseStudyBlocks(file: string, html: string): CaseStudyBlock[] {
-  return html.split(DIAGRAM_MARKER).flatMap((part, i): CaseStudyBlock[] => {
+function contentBlocks(file: string, html: string): ContentBlock[] {
+  return html.split(DIAGRAM_MARKER).flatMap((part, i): ContentBlock[] => {
     if (i % 2 === 0) return part.trim() ? [{ html: part }] : []
     if (!DIAGRAMS.includes(part)) throw new Error(`${file} uses an unknown diagram: ${part}`)
     return [{ diagram: part as DiagramName }]
@@ -83,7 +86,7 @@ export function loadCaseStudy(file: string): CaseStudy {
     published: isoDate(data.published),
     ...(data.updated && { updated: isoDate(data.updated) }),
     slug: basename(file, '.md'),
-    body: caseStudyBlocks(file, html)
+    body: contentBlocks(file, html)
   } as CaseStudy
 }
 
@@ -104,7 +107,7 @@ export function loadContent(contentDir: string): SiteContent {
         ...(data.updated && { updated: isoDate(data.updated) }),
         ...(data.tags && { tags: (data.tags as unknown[]).map(String) }),
         draft: Boolean(data.draft),
-        body: sectionMarkdown.parse(content, { async: false })
+        body: contentBlocks(file, sectionMarkdown.parse(content, { async: false }))
       }
     })
     .filter((article) => !article.draft)

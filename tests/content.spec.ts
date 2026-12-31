@@ -43,7 +43,13 @@ describe('site content', () => {
   })
 
   it('skips drafts and templates', () => {
-    expect(content.articles).toEqual([])
+    expect(content.articles.map((article) => article.slug).sort()).toEqual([
+      'insurance-carrier-api-integration-laravel',
+      'laravel-blue-green-deployment-migrations',
+      'laravel-queue-sms-without-duplicates',
+      'parse-us-addresses-laravel',
+      'verify-didit-webhooks-laravel'
+    ])
   })
 
   it('gives every case study a real results section', () => {

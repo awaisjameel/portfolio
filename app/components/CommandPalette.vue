@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { caseStudies } from '#content/meta'
+import { articles, caseStudies } from '#content/meta'
 import { site } from '#shared/data/site'
+import { isWritingEnabled } from '#shared/utils/writing'
 
 interface Command {
   label: string
@@ -27,6 +28,16 @@ const commands: Command[] = [
     run: go(`/work/${study.slug}`)
   })),
   { label: 'Open source', hint: '/open-source', run: go('/open-source') },
+  ...(isWritingEnabled(articles.length)
+    ? [
+        { label: 'Writing', hint: '/writing', run: go('/writing') },
+        ...articles.map((article) => ({
+          label: article.title,
+          hint: 'article',
+          run: go(`/writing/${article.slug}`)
+        }))
+      ]
+    : []),
   { label: 'Ways to work', hint: '/#ways', run: go('/#ways') },
   { label: 'About and experience', hint: '/#about', run: go('/#about') },
   { label: 'Résumé', hint: '/resume', run: go('/resume') },

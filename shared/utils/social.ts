@@ -1,5 +1,5 @@
 import { proof, site } from '../data/site.ts'
-import type { ArticleMeta, CaseStudyMeta, SoftwareDetails } from '../types/content'
+import type { ArticleMeta, CaseStudyMeta, ContentBlock, SoftwareDetails } from '../types/content'
 import { formatDate, roundedDownLabel } from './registry.ts'
 
 export interface ShareCard {
@@ -186,6 +186,10 @@ export function shareTargets({ title, url }: { title: string; url: string }): Sh
     { id: 'dev-null', label: 'dev/null', href: 'https://dev-null.sh', copy: post }
   ]
 }
+
+/** The written part of a page, without its diagrams. */
+export const blocksHtml = (blocks: ContentBlock[]) =>
+  blocks.map((block) => (block.diagram ? '' : block.html)).join('\n')
 
 export function readingMinutes(html: string): number {
   const words = html
