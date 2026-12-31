@@ -73,9 +73,11 @@ If a change conflicts with one of these rules, raise it before making the change
 
 ### Case studies
 
-Each file in `content/work/` is one page. `title`, `order`, `size`, `role`, `tagline`, `published`, `summary`, `description`, `lede`, `details`, `stats`, and `statsNote` are required, and the build fails if one is missing.
+Each file in `content/work/` is one page. `title`, `seoTitle`, `order`, `size`, `role`, `tagline`, `published`, `summary`, `description`, `lede`, `details`, `stats`, and `statsNote` are required, and the build fails if one is missing.
 
 - `order` sets the position on the home page, and `slug` comes from the filename.
+- `seoTitle` is the title in search results: the product name plus what it is. With ` | Awais Jameel` added, it stays within 70 characters.
+- `software` describes a public product to search engines. Leave it off proprietary work.
 - `size: large` gets a full home entry. `size: compact` joins the smaller row below.
 - `stats` needs exactly four items. `statsNote` says where they came from and what stays private.
 - `tagline` is the short line on the share image, up to 64 characters. The image also shows the first three `stats`.
@@ -133,6 +135,8 @@ Every page calls `usePageSeo` with a `kind` and a share card. Together they set 
 
 ## Site files
 
+- **Sitemap:** `lastmod` comes from a case study's `updated` or `published` date, or an article's. Never set it to the build date, because Google stops trusting dates that change without the page changing.
+- **Old addresses:** `shared/utils/redirects.ts` sends pages from the previous site to the matching section. Leave pages with no equivalent as 404.
 - **Icons:** `public/favicon.svg` is the source. `npm run icons` builds `favicon.ico`, `apple-touch-icon.png`, and the manifest icons from it. Commit the results. A missing `favicon.ico` still returns 200, because Nuxt answers with a placeholder that isn't an image, so check the file itself rather than the status code.
 - **Manifest:** `public/site.webmanifest` repeats the site name and icon list. `tests/site-files.spec.ts` checks it against the images.
 - **`llms.txt`:** `shared/utils/llms.ts` builds it from `site.ts` and each case study's `description`, so it updates itself and only ever repeats public copy.

@@ -38,7 +38,7 @@ function copyLink() {
 
 <template>
   <div class="study-block">
-    <SectionLabel>share</SectionLabel>
+    <SectionLabel>Share</SectionLabel>
     <ul class="share-links mono">
       <li v-for="target in targets" :key="target.id">
         <a

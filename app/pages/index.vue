@@ -7,6 +7,7 @@ import { homeCard } from '#shared/utils/social'
 
 usePageSeo({
   title: 'Senior Full-Stack Engineer and Software Architect',
+  fullTitle: site.searchTitle,
   description: site.description,
   path: '/',
   kind: 'profile',
@@ -51,7 +52,7 @@ const highlights = computed(() =>
       </div>
 
       <section aria-labelledby="proof-heading">
-        <SectionLabel id="proof-heading">proof</SectionLabel>
+        <SectionLabel id="proof-heading">Proof</SectionLabel>
         <ProofStrip :items="proof" lead />
         <p class="note">
           Scale and performance figures come from my production work on proprietary platforms.
@@ -59,7 +60,7 @@ const highlights = computed(() =>
       </section>
 
       <section id="work" aria-labelledby="work-heading">
-        <SectionLabel id="work-heading">selected-work</SectionLabel>
+        <SectionLabel id="work-heading">Selected work</SectionLabel>
         <div class="work-list">
           <article v-for="study in largeStudies" :key="study.slug" class="case large">
             <div class="case-top">
@@ -92,7 +93,7 @@ const highlights = computed(() =>
       </section>
 
       <section id="open-source" aria-labelledby="open-source-heading">
-        <SectionLabel id="open-source-heading">open-source</SectionLabel>
+        <SectionLabel id="open-source-heading">Open source</SectionLabel>
         <p class="os-summary">
           6 Laravel and PHP packages with {{ roundedDownLabel(totals.packagist) }} installs, and 2
           npm packages with {{ roundedDownLabel(totals.npm) }} downloads.
@@ -112,7 +113,7 @@ const highlights = computed(() =>
       </section>
 
       <section id="ways" aria-labelledby="ways-heading">
-        <SectionLabel id="ways-heading">ways-to-work</SectionLabel>
+        <SectionLabel id="ways-heading">Ways to work</SectionLabel>
         <dl class="ways">
           <div v-for="way in waysToWork" :key="way.title">
             <dt>{{ way.title }}</dt>
@@ -122,7 +123,7 @@ const highlights = computed(() =>
       </section>
 
       <section id="capabilities" aria-labelledby="capabilities-heading">
-        <SectionLabel id="capabilities-heading">capabilities</SectionLabel>
+        <SectionLabel id="capabilities-heading">Capabilities</SectionLabel>
         <div class="caps">
           <div v-for="capability in capabilities" :key="capability.title">
             <h3>{{ capability.title }}</h3>
@@ -133,7 +134,7 @@ const highlights = computed(() =>
       </section>
 
       <section id="about" aria-labelledby="about-heading">
-        <SectionLabel id="about-heading">about</SectionLabel>
+        <SectionLabel id="about-heading">About</SectionLabel>
         <div class="about">
           <div class="portrait">
             <img

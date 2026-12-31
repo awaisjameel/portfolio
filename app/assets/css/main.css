@@ -283,6 +283,7 @@ section,
   font-weight: 500;
   color: var(--muted);
   letter-spacing: 0.02em;
+  text-transform: lowercase;
   margin: 0 0 28px;
 }
 

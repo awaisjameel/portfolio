@@ -1,5 +1,6 @@
 ---
 title: ToolHub
+seoTitle: 'ToolHub: privacy-first browser tools in Nuxt 4'
 order: 4
 size: compact
 role: Creator
@@ -23,6 +24,10 @@ image:
 link:
   label: toolhub.afoxtech.com
   href: https://toolhub.afoxtech.com
+software:
+  type: WebApplication
+  category: UtilitiesApplication
+  os: Any
 stats:
   - value: '54'
     label: browser tools
@@ -53,7 +58,7 @@ There are 54 tools across images, PDFs and documents, text, developer utilities,
 
 ### Work happens on the visitor's device
 
-Local processing is the default, so most files never leave the visitor's device. Heavier engines run in the browser through WebAssembly, including a compiled version of qpdf for adding or removing PDF passwords.
+Local processing is the default, so most files never leave the visitor's device. I made the same choice in [Lumen, my on-device photo gallery](/work/lumen). Heavier engines run in the browser through WebAssembly, including a compiled version of qpdf for adding or removing PDF passwords.
 
 ### Every page is a real page
 

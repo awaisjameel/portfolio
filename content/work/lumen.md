@@ -1,5 +1,6 @@
 ---
 title: Lumen
+seoTitle: 'Lumen: on-device AI photo gallery in Go'
 order: 5
 size: compact
 role: Creator
@@ -23,6 +24,10 @@ image:
 link:
   label: View on GitHub
   href: https://github.com/awaisjameel/lumen
+software:
+  type: SoftwareApplication
+  category: MultimediaApplication
+  os: Windows
 stats:
   - value: 'v0.12.0'
     label: released 20 Oct 2026

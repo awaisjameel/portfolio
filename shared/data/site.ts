@@ -3,6 +3,9 @@ export const site = {
   firstName: 'Awais',
   lastName: 'Jameel',
   handle: 'awaisjameel',
+  /** Also the site's alternate name in search results. */
+  brand: 'AfoxTech',
+  searchTitle: 'Awais Jameel | Senior Full-Stack Engineer, Laravel and Vue',
   title: 'Senior Full-Stack Engineer · Software Architect · Open-Source Maintainer',
   description:
     'Awais Jameel is a senior full-stack engineer and software architect building reliable SaaS products, Laravel and Vue platforms, and U.S. insurance integrations.',

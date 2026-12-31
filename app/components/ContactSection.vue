@@ -66,7 +66,7 @@ async function copyEmail() {
 
 <template>
   <section id="contact" aria-labelledby="contact-heading">
-    <SectionLabel v-if="!pageTitle">contact</SectionLabel>
+    <SectionLabel v-if="!pageTitle">Contact</SectionLabel>
     <component :is="pageTitle ? 'h1' : 'p'" id="contact-heading" class="contact-title">
       Tell me what you're building or who you're hiring for.
     </component>

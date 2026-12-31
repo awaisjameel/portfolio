@@ -4,7 +4,8 @@ import { site } from '#shared/data/site'
 import { resumeCard } from '#shared/utils/social'
 
 usePageSeo({
-  title: 'Résumé',
+  title: 'Résumé: senior Laravel and Vue engineer',
+  crumb: 'Résumé',
   description:
     'Résumé of Awais Jameel: senior full-stack engineer, software architect, and open-source maintainer building production software since 2016.',
   path: '/resume',

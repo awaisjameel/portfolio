@@ -1,5 +1,6 @@
 ---
 title: One Pro Suite
+seoTitle: 'One Pro Suite: insurance quoting SaaS architecture'
 order: 1
 size: large
 role: Lead architect

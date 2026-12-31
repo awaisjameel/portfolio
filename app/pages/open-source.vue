@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { openSourceGroups, techFilters, type Tech } from '#shared/data/open-source'
+import { allProjects, openSourceGroups, techFilters, type Tech } from '#shared/data/open-source'
 import registrySnapshot from '#shared/data/registry-snapshot.json'
 import { formatDate, roundedDownLabel, sumCounts } from '#shared/utils/registry'
 import { openSourceCard } from '#shared/utils/social'
@@ -10,6 +10,13 @@ usePageSeo({
     'Open-source Laravel, PHP, and Node packages maintained by Awais Jameel, with live install counts, plus starters, tools, and the Lumen desktop app.',
   path: '/open-source',
   kind: 'collection',
+  crumb: 'Open source',
+  items: allProjects.map(({ name, description, href, repo }) => ({
+    name,
+    description,
+    url: href,
+    repo
+  })),
   // The image is a file built from the snapshot, so its description uses the same numbers.
   card: openSourceCard({
     packagist: sumCounts(registrySnapshot.packagist),

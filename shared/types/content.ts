@@ -5,9 +5,17 @@ export type DiagramName = FlowName | 'quote-speed'
 /** Rendered Markdown, or a diagram placed by a `<!-- diagram:name -->` marker. */
 export type CaseStudyBlock = { html: string; diagram?: never } | { diagram: DiagramName }
 
+export interface SoftwareDetails {
+  type: 'SoftwareApplication' | 'WebApplication'
+  category: string
+  os: string
+}
+
 export interface CaseStudyMeta {
   slug: string
   title: string
+  /** The page title in search results: the product name plus what it is. */
+  seoTitle: string
   order: number
   size: 'large' | 'compact'
   role: string
@@ -22,6 +30,8 @@ export interface CaseStudyMeta {
   details: { label: string; value: string }[]
   image?: { src: string; alt: string; width: number; height: number }
   link?: { label: string; href: string }
+  /** For public products only. Describes the product to search engines. */
+  software?: SoftwareDetails
   stats: { value: string; label: string }[]
   statsNote: string
 }

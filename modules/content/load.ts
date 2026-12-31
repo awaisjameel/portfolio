@@ -22,15 +22,14 @@ const kebab = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-/** Section headings become the same `# section-name` labels the home page uses. */
+/** Section headings get the `#` label style, but keep real words for search and screen readers. */
 const sectionMarkdown = new Marked({
   gfm: true,
   renderer: {
     heading(this: { parser: { parseInline(tokens: Tokens.Heading['tokens']): string } }, token) {
       const html = this.parser.parseInline(token.tokens)
       if (token.depth !== 2) return `<h${token.depth}>${html}</h${token.depth}>\n`
-      const label = kebab(token.text)
-      return `<h2 id="${label}" class="label"><span aria-hidden="true">#</span> ${label}</h2>\n`
+      return `<h2 id="${kebab(token.text)}" class="label"><span aria-hidden="true">#</span> ${html}</h2>\n`
     }
   }
 })
@@ -65,6 +64,7 @@ export function loadCaseStudy(file: string): CaseStudy {
   const { data, content } = matter(readFileSync(file, 'utf8'))
   requireFields(file, data, [
     'title',
+    'seoTitle',
     'order',
     'size',
     'role',

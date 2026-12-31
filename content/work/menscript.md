@@ -1,5 +1,6 @@
 ---
 title: MenScript
+seoTitle: 'MenScript: telehealth platform in Laravel and Nuxt'
 order: 3
 size: large
 role: Freelance senior full-stack developer
@@ -53,7 +54,7 @@ The platform moved through an Express backend, Nuxt 2 and Nuxt 3 frontends, and 
 Most of the work sits where the product meets outside services and real business rules:
 
 - Recurring billing through Chargebee, with webhooks keeping orders and invoices in step.
-- Identity verification through DiDiT, synced in the background. I also wrote community-built DiDiT SDKs for Laravel and Node.
+- Identity verification through DiDiT, synced in the background. I also wrote community-built DiDiT SDKs for [Laravel](https://packagist.org/packages/awaisjameel/didit-laravel-client) and [Node](https://www.npmjs.com/package/didit-node-client).
 - Health assessments, with separate dashboards for customers, physicians, and administrators.
 - Fulfillment integrations that map orders and invoices to what a partner expects.
 

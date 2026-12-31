@@ -1,5 +1,5 @@
 import { proof, site } from '../data/site.ts'
-import type { ArticleMeta, CaseStudyMeta } from '../types/content'
+import type { ArticleMeta, CaseStudyMeta, SoftwareDetails } from '../types/content'
 import { formatDate, roundedDownLabel } from './registry.ts'
 
 export interface ShareCard {
@@ -35,6 +35,11 @@ export interface PageSchema {
   published?: string
   updated?: string
   tags?: string[]
+  /** Short breadcrumb name, when the title is long. */
+  crumb?: string
+  software?: SoftwareDetails & { name: string; url: string }
+  /** Projects a collection page lists. */
+  items?: { name: string; description: string; url: string; repo?: string }[]
 }
 
 export interface RegistryTotals {
@@ -192,11 +197,62 @@ export function readingMinutes(html: string): number {
 
 export const personId = (siteUrl: string) => `${siteUrl}/#person`
 
-function breadcrumbs({ kind, siteUrl, url, title }: PageSchema) {
+export const websiteId = (siteUrl: string) => `${siteUrl}/#website`
+
+/** Who the site belongs to and what it's called. Every page carries it. */
+export function siteSchema(siteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': personId(siteUrl),
+        name: site.name,
+        givenName: site.firstName,
+        familyName: site.lastName,
+        alternateName: site.handle,
+        description: site.description,
+        url: siteUrl,
+        image: `${siteUrl}${site.photo}`,
+        email: site.email,
+        jobTitle: 'Senior Full-Stack Engineer and Software Architect',
+        worksFor: { '@type': 'Organization', name: 'NBTHub' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'The Superior University, Lahore' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Lahore',
+          addressCountry: 'PK'
+        },
+        knowsAbout: [
+          'Laravel',
+          'Vue.js',
+          'Nuxt',
+          'TypeScript',
+          'SaaS architecture',
+          'Insurance software',
+          'API integration',
+          'Open-source software'
+        ],
+        sameAs: site.links.map((link) => link.href)
+      },
+      {
+        '@type': 'WebSite',
+        '@id': websiteId(siteUrl),
+        name: site.name,
+        alternateName: [site.brand, 'afoxtech.com'],
+        url: `${siteUrl}/`,
+        inLanguage: 'en',
+        publisher: { '@id': personId(siteUrl) }
+      }
+    ]
+  }
+}
+
+function breadcrumbs({ kind, siteUrl, url, title, crumb }: PageSchema) {
   const trail = [
     { name: 'Home', item: siteUrl },
     ...(kind === 'article' ? [{ name: 'Writing', item: `${siteUrl}/writing` }] : []),
-    { name: title, item: url }
+    { name: crumb ?? title, item: url }
   ]
   return {
     '@type': 'BreadcrumbList',
@@ -213,11 +269,40 @@ export function pageSchema(page: PageSchema) {
     name: page.title,
     description: page.description,
     image: page.image,
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId(page.siteUrl) },
     ...(page.kind === 'profile' && { mainEntity: person }),
+    ...(page.items && {
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: page.items.map((item, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: item.name,
+            description: item.description,
+            url: item.url,
+            codeRepository: item.repo ?? item.url,
+            author: person
+          }
+        }))
+      }
+    }),
+    ...(page.software && {
+      about: {
+        '@type': page.software.type,
+        name: page.software.name,
+        url: page.software.url,
+        applicationCategory: page.software.category,
+        operatingSystem: page.software.os,
+        author: person
+      }
+    }),
     ...(isWriting && {
       headline: page.title,
       mainEntityOfPage: page.url,
-      author: person,
+      author: { '@type': 'Person', ...person, name: site.name, url: page.siteUrl },
       publisher: person,
       datePublished: page.published,
       dateModified: page.updated ?? page.published,

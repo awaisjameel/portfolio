@@ -126,7 +126,7 @@ describe('share cards', () => {
 describe('share copy', () => {
   it('keeps titles and descriptions short enough not to be cut off', () => {
     for (const study of content.caseStudies) {
-      expect(`${study.title} case study | ${site.name}`.length).toBeLessThanOrEqual(70)
+      expect(`${study.seoTitle} | ${site.name}`.length).toBeLessThanOrEqual(70)
       expect(study.description.length, study.slug).toBeLessThanOrEqual(160)
       expect(study.tagline.length, study.slug).toBeLessThanOrEqual(64)
     }

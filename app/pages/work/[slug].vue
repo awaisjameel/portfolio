@@ -16,14 +16,17 @@ if (!study) {
 }
 
 usePageSeo({
-  title: `${study.title} case study`,
+  title: study.seoTitle,
+  crumb: study.title,
   description: study.description,
   path: `/work/${study.slug}`,
   kind: 'case-study',
   card: caseStudyCard(study),
   published: study.published,
   updated: study.updated,
-  detail: { label: 'Role', value: study.role }
+  detail: { label: 'Role', value: study.role },
+  software: study.software &&
+    study.link && { ...study.software, name: study.title, url: study.link.href }
 })
 
 const next = caseStudies[(index + 1) % caseStudies.length]
@@ -57,7 +60,7 @@ const next = caseStudies[(index + 1) % caseStudies.length]
           :alt="study.image.alt"
           :width="study.image.width"
           :height="study.image.height"
-          loading="lazy"
+          fetchpriority="high"
         />
       </figure>
 
@@ -76,7 +79,7 @@ const next = caseStudies[(index + 1) % caseStudies.length]
       </div>
 
       <div class="study-block study-results">
-        <SectionLabel>results</SectionLabel>
+        <SectionLabel>Results</SectionLabel>
         <ProofStrip :items="study.stats" />
         <p class="note">{{ study.statsNote }}</p>
       </div>

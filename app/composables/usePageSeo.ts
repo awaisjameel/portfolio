@@ -4,11 +4,14 @@ import {
   pageSchema,
   toJsonLd,
   type PageKind,
+  type PageSchema,
   type ShareCard
 } from '#shared/utils/social'
 
-interface PageSeo {
+interface PageSeo extends Pick<PageSchema, 'crumb' | 'software' | 'items'> {
   title: string
+  /** Replaces the usual `title | name` pattern, for a page that leads with the name. */
+  fullTitle?: string
   description: string
   path: string
   kind: PageKind
@@ -30,6 +33,7 @@ const OG_TYPES: Record<PageKind, 'website' | 'article' | 'profile'> = {
 
 export function usePageSeo({
   title,
+  fullTitle = `${title} | ${site.name}`,
   description,
   path,
   kind,
@@ -37,16 +41,19 @@ export function usePageSeo({
   published,
   updated,
   tags,
-  detail
+  detail,
+  crumb,
+  software,
+  items
 }: PageSeo) {
   const { siteUrl } = useRuntimeConfig().public
   const url = `${siteUrl}${path === '/' ? '' : path}`
-  const fullTitle = `${title} | ${site.name}`
   const image = `${siteUrl}${cardImage(card)}`
   const ogType = OG_TYPES[kind]
 
   useHead({
-    title,
+    title: fullTitle,
+    titleTemplate: null,
     link: [{ rel: 'canonical', href: url || siteUrl }],
     script: [
       {
@@ -61,7 +68,10 @@ export function usePageSeo({
             image,
             published,
             updated,
-            tags
+            tags,
+            crumb,
+            software,
+            items
           })
         )
       }

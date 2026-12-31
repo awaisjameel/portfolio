@@ -1,5 +1,6 @@
 ---
 title: RocketMGA and RocketFlood
+seoTitle: 'RocketMGA and RocketFlood: flood quoting case study'
 order: 2
 size: large
 role: Primary contributor since 2020
@@ -64,7 +65,7 @@ Quoting went from 30 minutes by hand for one carrier to 30 seconds across 20+ ca
 
 ## Keeping many carriers manageable
 
-Carriers expose different APIs, fields, timing, and errors. A canonical application model keeps the product consistent, with each carrier handled behind its own adapter. Statuses, results, and errors are normalized before the rest of the product sees them, and integration calls are recorded for audit.
+Carriers expose different APIs, fields, timing, and errors. A canonical application model keeps the product consistent, with each carrier handled behind its own adapter. Statuses, results, and errors are normalized before the rest of the product sees them, and integration calls are recorded for audit. The [One Pro Suite architecture](/work/one-pro-suite) also keeps carriers behind one boundary.
 
 ## Long-term ownership
 

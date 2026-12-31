@@ -7,6 +7,7 @@ import {
   withSecurityHeaders
 } from './shared/utils/deployment'
 import { site } from './shared/data/site'
+import { redirectRules } from './shared/utils/redirects'
 
 const siteUrl = resolveSiteUrl()
 const indexable = parseBooleanEnv(process.env.NUXT_SITE_INDEXABLE, true)
@@ -98,6 +99,7 @@ export default defineNuxtConfig({
     },
     routeRules: {
       '/**': { headers: securityHeaders },
+      ...redirectRules(),
       '/_nuxt/**': { headers: cachedAsset },
       '/robots.txt': { headers: hourlyAsset },
       '/sitemap.xml': { headers: hourlyAsset },
