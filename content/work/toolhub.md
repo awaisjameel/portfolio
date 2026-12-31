@@ -6,9 +6,10 @@ size: compact
 role: Creator
 tagline: Privacy-first tools for images, PDFs, text, and developer work
 published: 2026-10-30
-summary: 54 privacy-first browser tools for images, PDFs, text, and developer work. Built on Nuxt 4.
-description: How Awais Jameel built ToolHub, 54 privacy-first browser tools on Nuxt 4 that process files on the visitor's own device by default.
-lede: I built ToolHub, a live suite of 54 privacy-first browser tools that work on your own device by default.
+updated: 2026-12-31
+summary: 97 privacy-first browser tools for images, PDFs, text, and developer work. Built on Nuxt 4.
+description: How Awais Jameel built ToolHub, 97 privacy-first browser tools on Nuxt 4 that process files on the visitor's own device by default.
+lede: I built ToolHub, a live suite of 97 privacy-first browser tools that work on your own device by default.
 details:
   - label: product
     value: Browser utility suite
@@ -29,7 +30,7 @@ software:
   category: UtilitiesApplication
   os: Any
 stats:
-  - value: '54'
+  - value: '97'
     label: browser tools
   - value: 'Local'
     label: file processing by default
@@ -37,7 +38,7 @@ stats:
     label: SEO articles indexed in May 2026
   - value: 'Live'
     label: public product
-statsNote: Tool count from the product's documentation and live site, checked 21 October 2026.
+statsNote: Tool count from the live site, checked 31 December 2026.
 ---
 
 ## The problem
@@ -52,7 +53,7 @@ ToolHub is my own product, so I own all of it: product decisions, design, engine
 
 ## What it does
 
-There are 54 tools across images, PDFs and documents, text, developer utilities, SEO, generators, and calculators. They range from image conversion and PDF merging to a JSON formatter, a JWT decoder, and a loan amortizer.
+There are 97 tools across images, PDFs and documents, text, developer utilities, SEO, generators, and calculators. They range from image conversion and PDF merging to a JSON formatter, a JWT decoder, and a loan amortizer.
 
 ## Key decisions
 
@@ -66,7 +67,7 @@ Nuxt prerenders the tool, category, and article pages. Search engines and link p
 
 ### Tools share one structure
 
-With more than 50 tools, consistency has to come from the system. A shared structure and scaffolding script give every new tool the same layout, metadata, and behavior, so the suite stays maintainable as it grows.
+With more than 90 tools, consistency has to come from the system. A shared structure and scaffolding script give every new tool the same layout, metadata, and behavior, so the suite stays maintainable as it grows.
 
 ### It behaves like an app
 

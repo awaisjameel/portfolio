@@ -56,7 +56,7 @@ _Multan, Pakistan · November 2016 - October 2019_
 
 ## Open source
 
-Author of **6 Laravel/PHP packages** (**4,400+ Packagist installs**) and **2 npm packages** (**2,100+ downloads**), including [Texto](https://github.com/awaisjameel/texto), Laravel Address Parser, and community-built [DiDiT clients](https://github.com/awaisjameel/didit-laravel-client). Maintain [Laravel Starter Kit](https://github.com/awaisjameel/laravel-starter-kit) and build [Lumen](https://github.com/awaisjameel/lumen), an on-device AI gallery in Go, and [ToolHub](https://toolhub.afoxtech.com), 54 privacy-first browser tools. **8,700+ GitHub contributions** since 2020. Counts: October 2026 snapshot.
+Author of **6 Laravel/PHP packages** (**4,400+ Packagist installs**) and **2 npm packages** (**2,100+ downloads**), including [Texto](https://github.com/awaisjameel/texto), Laravel Address Parser, and community-built [DiDiT clients](https://github.com/awaisjameel/didit-laravel-client). Maintain [Laravel Starter Kit](https://github.com/awaisjameel/laravel-starter-kit) and build [Lumen](https://github.com/awaisjameel/lumen), an on-device AI gallery in Go, and [ToolHub](https://toolhub.afoxtech.com), 97 privacy-first browser tools. **8,700+ GitHub contributions** since 2020. Package and contribution counts: October 2026 snapshot.
 
 ## Education
 
